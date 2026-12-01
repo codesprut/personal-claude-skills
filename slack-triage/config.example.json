@@ -1,0 +1,14 @@
+{
+  "slack": {
+    "user_id": "U0123456789",
+    "tz_offset": "+05"
+  },
+  "groups": [
+    { "handle": "backend", "id": "S0123456789" }
+  ],
+  "gitlab": {
+    "username": "jane.doe",
+    "url": "https://gitlab.example.com",
+    "review_bots": []
+  }
+}

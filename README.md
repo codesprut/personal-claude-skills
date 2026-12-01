@@ -16,6 +16,7 @@ git clone git@github.com:codesprut/personal-claude-skills.git $HOME\.claude\skil
 |---|---|---|
 | `address-review` | сам или `/address-review` | Разбор замечаний ревью к своему MR/PR: проверка, обсуждение, правки, ответы в тредах |
 | `chat-voice` | сам или `/chat-voice` | Черновик сообщения в рабочий чат: Slack по-русски, партнёрам в Telegram на языке их переписки |
+| `slack-triage` | сам или `/slack-triage [N дней]` | Что от меня ждут в Slack за N дней: личные меншены, меншены моих групп и личка, статус по тредам, ревью по GitLab. Настройки — в `config.local.json`, создаётся при первом запуске |
 | `jira-task` | только `/jira-task` | Задача или баг в Jira по итогам обсуждения: проблема и результат, без готового решения |
 
 ## Правила
@@ -25,3 +26,4 @@ git clone git@github.com:codesprut/personal-claude-skills.git $HOME\.claude\skil
 - `description` говорит, что делает скилл и когда его брать: по нему модель решает, вызвать ли скилл сама.
 - Скилл, который нельзя запускать без спроса, — с `disable-model-invocation: true`.
 - Сторонние установленные скиллы в репо не кладём — в `.gitignore`.
+- Личные настройки скилла — `<name>/config.local.json`, в git не попадают (`*.local.json` в `.gitignore`). Рядом — `config.example.json` с форматом.
