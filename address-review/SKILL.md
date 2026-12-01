@@ -1,53 +1,53 @@
 ---
 name: address-review
-description: Work through review comments on the user's MR/PR. Use when the user's MR/PR got review comments (замечания ревью, комментарии к MR, треды ревьюера) and they want to work through, discuss, fix or answer them.
+description: Разобрать замечания ревью к своему MR/PR — проверить, обсудить, исправить или ответить в треде. Используй, когда к MR/PR пользователя пришли замечания ревью, комментарии или треды ревьюера.
 ---
 
-# Address review
+# Разбор ревью
 
-A comment is a claim to check, then a question to discuss. Outcomes per comment: fix as asked, fix differently, or answer in the thread without a change. All three are normal.
+Замечание — утверждение, которое надо проверить, а потом обсудить. Исход по каждому: исправить как просят, исправить иначе или ответить в треде без правки. Все три нормальны.
 
-Decisions belong to the user: your position opens the discussion, and code changes wait for their command. Writing to GitLab, GitHub or Slack (replies, resolving, approval) happens only on an explicit yes for that exact text.
+Решение за пользователем: твоя позиция открывает обсуждение, правки кода ждут его команды. Писать в GitLab, GitHub или Slack (ответы, resolve, approve) — только после явного «да» на этот текст.
 
-## 1. Collect
+## 1. Собрать
 
-Gather every open remark:
-- MR/PR threads: GitLab `get_merge_request` with `include: ["discussions"]` (or `gh` for GitHub). Keep resolvable, unresolved, non-system notes. The discussions list stops at 50 and its cursor is ignored, so when `hasNextPage` is true, the newest threads are missing. Fetch `include: ["notes"]` with `notes_last: 100` (save it to a file, it is large) and take every non-system note.
-- Other sources the user names: QA threads in Slack, Jira comments.
+Все открытые замечания:
+- Треды MR/PR: GitLab `get_merge_request` с `include: ["discussions"]` (GitHub — `gh`). Берём resolvable, нерешённые, не системные. Список discussions обрывается на 50, курсор игнорируется: при `hasNextPage: true` самых новых тредов нет. Тогда `include: ["notes"]` с `notes_last: 100` (большой ответ — сохрани в файл) и все не системные заметки.
+- Другие источники, которые назовёт пользователь: треды QA в Slack, комментарии в Jira.
 
-Done when every open remark is listed with its thread id and author.
+Готово, когда каждое замечание в списке с id треда и автором.
 
-## 2. Verify
+## 2. Проверить
 
-Check each remark against the current branch, not the diff the reviewer saw. Give each a **verdict** with `file:line` evidence:
-- *confirmed* — the problem is in the code now;
-- *already fixed* — name the commit;
-- *not reproduced* — say what you checked;
-- *disagree* — the code is right, say why.
+Сверяй с текущей веткой, а не с диффом, который видел ревьюер. Каждому — **вердикт** с доказательством `file:line`:
+- *подтверждено* — проблема в коде сейчас;
+- *уже исправлено* — назови коммит;
+- *не воспроизводится* — что проверил;
+- *не согласен* — код верный, почему.
 
-With many remarks, fan the checks out to an Explore subagent and pass it the remark texts verbatim.
+Замечаний много — раздай проверку Explore-сабагенту, тексты замечаний передай дословно.
 
-## 3. Present
+## 3. Показать
 
-One table, one row per root cause — merge threads across reviewers and sources; wording remarks on one file share a row:
+Одна таблица, строка — одна причина: треды разных ревьюеров и источников с общей причиной сливаются, замечания по формулировкам в одном файле — одна строка.
 
-| # | Threads | Problem | Verdict | Position | Cost | Decision |
+| # | Треды | Проблема | Вердикт | Позиция | Цена | Решение |
 
-Position is one of: fix, fix differently (say how), answer without a fix (draft the reasoning). Leave Decision empty. Put the table in the plan file when one exists, so decisions survive the session. Keep the chat summary short.
+Позиция: исправить; исправить иначе (как); ответить без правки (черновик аргумента). «Решение» оставь пустым. Есть plan-файл — таблицу туда, чтобы решения пережили сессию. В чате — коротко.
 
-## 4. Discuss
+## 4. Обсудить
 
-Go row by row, in the order the user picks. For each, give the trade-off in two or three lines and wait. Write the user's decision into the table.
+По строкам, в порядке, который выберет пользователь. По каждой — компромисс в двух-трёх строках, затем жди. Решение пользователя впиши в таблицу.
 
-## 5. Fix
+## 5. Исправить
 
-Turn the decisions into steps under the user's commit rules, each with files, a check and a ready commit message.
+Решения — в шаги по правилам коммитов пользователя: у каждого файлы, проверка и готовое сообщение коммита.
 
-## 6. Reply
+## 6. Ответить
 
-Draft a reply per thread in the reviewer's language, one to three lines, describing the change in words without commit hashes or links:
-- fixed → what changed;
-- fixed differently → what was done and why;
-- no fix → the reasoning from the discussion.
+Черновик ответа на каждый тред — на языке ревьюера, одна-три строки, изменение словами, без хешей и ссылок на коммиты:
+- исправлено → что поменялось;
+- исправлено иначе → что сделано и почему;
+- без правки → аргумент из обсуждения.
 
-Show one draft, wait for approval or edits, post that exact text, then the next. Resolving threads is left to the reviewer or the user.
+Показал один черновик, дождался «да» или правок, отправил ровно этот текст, затем следующий. Resolve тредов — за ревьюером или пользователем.
