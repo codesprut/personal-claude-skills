@@ -15,7 +15,7 @@ git clone git@github.com:codesprut/personal-claude-skills.git $HOME\.claude\skil
 | Скилл | Вызов | Что делает |
 |---|---|---|
 | `address-review` | сам или `/address-review` | Разбор замечаний ревью к своему MR/PR: проверка, обсуждение, правки, ответы в тредах |
-| `chat-voice` | сам или `/chat-voice` | Черновик сообщения в рабочий чат: Slack по-русски, партнёрам в Telegram по-английски |
+| `chat-voice` | сам или `/chat-voice` | Черновик сообщения в рабочий чат: Slack по-русски, партнёрам в Telegram на языке их переписки |
 | `jira-task` | только `/jira-task` | Задача или баг в Jira по итогам обсуждения: проблема и результат, без готового решения |
 
 ## Правила
